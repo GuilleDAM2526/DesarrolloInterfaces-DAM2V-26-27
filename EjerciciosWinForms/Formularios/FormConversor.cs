@@ -9,9 +9,9 @@ using System.Windows.Forms;
 namespace EjerciciosWinForms.Formularios
 {
     /// <summary>
-    /// Formulario que implementa un conversor de monedas con soporte para tooltips interactivos.
-    /// Demuestra conceptos de: Timers, Diccionarios, Event Handlers, OwnerDraw en ComboBox
-    /// y detección de eventos del ratón.
+    /// Formulario que implementa un conversor de monedas con tooltips.
+    /// Demuestra conceptos de: Diccionarios, Event Handlers, OwnerDraw en ComboBox
+    /// y ToolTip de WinForms.
     /// </summary>
     public partial class FormConversorMonedas : Form
     {
@@ -45,7 +45,7 @@ namespace EjerciciosWinForms.Formularios
 
         /// <summary>
         /// Diccionario que mapea códigos de moneda a descripciones legibles.
-        /// Se muestra en El tooltip cuando el usuario detiene el ratón sobre una moneda.
+        /// Se muestra en el tooltip de la moneda seleccionada.
         /// Concepto: Separar datos (códigos) de presentación (descripciones) mejora mantenibilidad.
         /// </summary>
         private readonly Dictionary<string, string> descripcionesMonedas = new()
@@ -66,48 +66,16 @@ namespace EjerciciosWinForms.Formularios
         // ============ COMPONENTES DE UI ============
 
         private ToolTip toolTipMonedas = null!;
+        private System.Windows.Forms.Timer timerToolTipMoneda = null!;
 
-        /// <summary>
-        /// Timer que espera después de detectar hover antes de mostrar el tooltip.
-        /// Concepto: Usar Timers para crear delays evita bloquear el hilo principal.
-        /// </summary>
-        private System.Windows.Forms.Timer timerToolTipMonedas = null!;
-
-        /// <summary>
-        /// Timer que verifica periódicamente si el ratón está parado en la misma posición.
-        /// Concepto: Event-driven UI requiere a menudo polling para detectar "inactividad".
-        /// </summary>
-        private System.Windows.Forms.Timer timerMouseHover = null!;
-
-        // ============ VARIABLES DE ESTADO ============
-
-        /// <summary>
-        /// Referencia al ComboBox que actualmente tiene el cursor del ratón.
-        /// Se usa para saber dónde mostrar el tooltip.
-        /// Concepto: Nullable (?) permite distinguir entre "sin ComboBox" (null) y "con ComboBox".
-        /// </summary>
-        private ComboBox? comboBoxMonedaPendiente;
-
-        /// <summary>
-        /// Índice del elemento que está siendo "hovers" (ratón sobre él).
-        /// Se usa para detectar si el ratón se movió a otro elemento.
-        /// </summary>
-        private int indiceHoverActual = -1;
-
-        /// <summary>
-        /// Texto que se mostrará en el tooltip cuando sea el momento.
-        /// Se prepara aquí y se muestra cuando el timer finaliza.
-        /// </summary>
-        private string textoToolTipPendiente = string.Empty;
-
-        // Campos obsoletos que pueden eliminarse
-        private int indiceMonedaPendiente = -1;  // No se usa actualmente
-        private Point ultimaPosicionRaton = Point.Empty;  // No se usa actualmente
+        // Último elemento resaltado por el desplegable OwnerDraw.
+        private ComboBox? comboBoxHover;
+        private int indiceHover = -1;
 
         /// <summary>
         /// Constructor del formulario. Inicializa todos los componentes en orden lógico:
         /// 1. Componentes visuales (InitializeComponent)
-        /// 2. Componentes interactivos (Tooltips, Timers)
+        /// 2. Componentes interactivos (ToolTip)
         /// 3. Event handlers (conexión de eventos)
         /// 4. Configuración específica
         /// 5. Carga de datos
@@ -119,7 +87,7 @@ namespace EjerciciosWinForms.Formularios
             InitializeComponent();
 
             InicializarToolTip();
-            InicializarTimers();
+            InicializarTimerToolTip();
             InicializarEventHandlers();
             ConfigurarComboBoxes();
             CargarMondes();
@@ -135,32 +103,21 @@ namespace EjerciciosWinForms.Formularios
             toolTipMonedas = new ToolTip(components)
             {
                 AutoPopDelay = 5000,    // Desaparece después de 5 segundos
-                InitialDelay = 1000,    // Espera 1 segundo antes de mostrar (usuario puede moverse)
-                ReshowDelay = 100       // Si mueve a otro control, espera solo 100ms para mostrar
+                InitialDelay = 1000,    // Espera 1 segundo antes de mostrar
+                ReshowDelay = 100
             };
         }
 
         /// <summary>
-        /// Crea dos Timers con propósitos específicos:
-        /// 1. timerMouseHover: Detecta si el ratón está parado cada 100ms
-        /// 2. timerToolTipMonedas: Espera 500ms da mejor UX que mostrar instantáneamente
-        /// 
-        /// Concepto: Timers asincronos permiten event-driven UI sin bloquear el hilo principal.
-        /// El Interval define la frecuencia de los ticks en milisegundos.
+        /// Espera un segundo desde que DrawItem informa de una opción resaltada.
         /// </summary>
-        private void InicializarTimers()
+        private void InicializarTimerToolTip()
         {
-            timerToolTipMonedas = new System.Windows.Forms.Timer(components)
+            timerToolTipMoneda = new System.Windows.Forms.Timer(components)
             {
-                Interval = 500
+                Interval = 1000
             };
-            timerToolTipMonedas.Tick += timerToolTipMonedas_Tick;
-
-            timerMouseHover = new System.Windows.Forms.Timer(components)
-            {
-                Interval = 100
-            };
-            timerMouseHover.Tick += timerMouseHover_Tick;
+            timerToolTipMoneda.Tick += timerToolTipMoneda_Tick;
         }
 
         /// <summary>
@@ -181,13 +138,12 @@ namespace EjerciciosWinForms.Formularios
             cbxMonedaElegida.DrawItem += cbxMoneda_DrawItem;
             cbxMonedaACambiar.DrawItem += cbxMoneda_DrawItem;
 
-            // Cierre del dropdown: limpiar tooltips
+            // Gestionar el estado mientras se abre y se cierra cada lista.
+            cbxMonedaElegida.DropDown += cbxMoneda_DropDown;
+            cbxMonedaACambiar.DropDown += cbxMoneda_DropDown;
             cbxMonedaElegida.DropDownClosed += cbxMoneda_DropDownClosed;
             cbxMonedaACambiar.DropDownClosed += cbxMoneda_DropDownClosed;
 
-            // Movimiento del ratón: detectar hover
-            cbxMonedaElegida.MouseMove += cbxMoneda_MouseMove;
-            cbxMonedaACambiar.MouseMove += cbxMoneda_MouseMove;
         }
 
         /// <summary>
@@ -234,10 +190,14 @@ namespace EjerciciosWinForms.Formularios
         /// Esto es el patrón Publisher-Subscriber (Observer Pattern).
         /// </summary>
         private void cbxMonedaElegida_SelectedIndexChanged(object sender, EventArgs e)
-            => CalcularConversion();
+        {
+            CalcularConversion();
+        }
 
         private void cbxMonedaACambiar_SelectedIndexChanged(object sender, EventArgs e)
-            => CalcularConversion();
+        {
+            CalcularConversion();
+        }
 
         /// <summary>
         /// El usuario escribió/borró caracteres en la cantidad.
@@ -315,170 +275,67 @@ namespace EjerciciosWinForms.Formularios
 
             // Dibujar rectángulo de foco alrededor del item seleccionado
             e.DrawFocusRectangle();
+
+            // En OwnerDraw, el elemento resaltado se informa con DrawItemState.Selected.
+            // Solo nos interesa mientras la lista está abierta (no el texto del ComboBox cerrado).
+            if (comboBox.DroppedDown && (e.State & DrawItemState.Selected) != 0)
+                ProgramarToolTip(comboBox, e.Index);
         }
 
-        /// <summary>
-        /// Detecta movimiento del ratón en el ComboBox cuando está abierto (DroppedDown).
-        /// Si el dropdown está cerrado, no necesitamos procesar eventos de ratón.
-        /// </summary>
-        private void cbxMoneda_MouseMove(object? sender, MouseEventArgs e)
+        private void ProgramarToolTip(ComboBox comboBox, int indice)
         {
-            if (sender is not ComboBox comboBox || !comboBox.DroppedDown)
-            {
-                timerMouseHover.Stop();
+            if (comboBoxHover == comboBox && indiceHover == indice)
                 return;
-            }
 
-            ProcesarHoverRaton(comboBox, e);
-        }
-
-        /// <summary>
-        /// Detecta si el ratón está parado sobre un item específico.
-        /// Compara el índice anterior con el actual para ver si se movió.
-        /// 
-        /// Concepto: Calcular qué item está bajo el ratón dividiendo Y entre altura del item.
-        /// Esto es más eficiente que usar HitTest para cada evento MouseMove.
-        /// </summary>
-        private void ProcesarHoverRaton(ComboBox comboBox, MouseEventArgs e)
-        {
-            int itemHeight = comboBox.ItemHeight;
-            int indiceHover = e.Y / itemHeight;
-
-            // Validar que el índice esté en rango
-            if (indiceHover >= 0 && indiceHover < comboBox.Items.Count)
-            {
-                // Si el ratón cambió de item, reiniciar el timer
-                if (indiceHover != indiceHoverActual)
-                {
-                    indiceHoverActual = indiceHover;
-                    comboBoxMonedaPendiente = comboBox;  // Guardar referencia del ComboBox actual
-                    ResetearTimersTooltip(comboBox);
-                }
-            }
-            else
-            {
-                // El ratón salió del área de items válidos
-                DetenerTooltips(comboBox);
-            }
-        }
-
-        /// <summary>
-        /// Reinicia los timers cuando el ratón se detiene en un nuevo item.
-        /// Concepto: Los timers solo se inician aquí, no en MouseMove constante.
-        /// Esto reduce el consumo de CPU comparado con iniciar en cada evento.
-        /// </summary>
-        private void ResetearTimersTooltip(ComboBox comboBox)
-        {
-            timerToolTipMonedas.Stop();     // Si había uno pendiente, cancelar
-            toolTipMonedas.Hide(comboBox);  // Ocultar tooltip anterior
-            timerMouseHover.Stop();         // Reiniciar contador
-            timerMouseHover.Start();        // El usuario tiene 100ms para mover el ratón
-        }
-
-        /// <summary>
-        /// Detiene todos los timers relacionados con tooltips.
-        /// Se llama cuando el ratón sale del área válida.
-        /// </summary>
-        private void DetenerTooltips(ComboBox comboBox)
-        {
-            timerMouseHover.Stop();
-            timerToolTipMonedas.Stop();
+            timerToolTipMoneda.Stop();
             toolTipMonedas.Hide(comboBox);
+            comboBoxHover = comboBox;
+            indiceHover = indice;
+            timerToolTipMoneda.Start();
         }
 
-        /// <summary>
-        /// Timer que verifica si el ratón estuvo parado 100ms en la misma posición.
-        /// Si es así, inicia el otro timer para esperar 500ms más antes de mostrar.
-        /// 
-        /// Concepto: Dos timers en cascada = mejor control sobre timing final.
-        /// Así el usuario puede mover rápido el ratón sin triggear tooltips.
-        /// </summary>
-        private void timerMouseHover_Tick(object? sender, EventArgs e)
+        private void timerToolTipMoneda_Tick(object? sender, EventArgs e)
         {
-            timerMouseHover.Stop();
+            timerToolTipMoneda.Stop();
 
-            // Validar que el ComboBox siga abierto
-            if (comboBoxMonedaPendiente is null || !comboBoxMonedaPendiente.DroppedDown)
-                return;
-
-            MostrarTooltipDePosicionHover();
-        }
-
-        /// <summary>
-        /// Prepara los datos del tooltip y lanza el timer que lo mostrará.
-        /// El tooltip se mostrará después de 500ms más (timerToolTipMonedas).
-        /// </summary>
-        private void MostrarTooltipDePosicionHover()
-        {
-            if (indiceHoverActual >= 0 && indiceHoverActual < comboBoxMonedaPendiente!.Items.Count)
+            if (comboBoxHover is null || !comboBoxHover.DroppedDown ||
+                indiceHover < 0 || indiceHover >= comboBoxHover.Items.Count)
             {
-                // Obtener la moneda en la posición actual
-                string moneda = comboBoxMonedaPendiente.Items[indiceHoverActual]?.ToString() ?? string.Empty;
-
-                // Buscar su descripción en el diccionario
-                if (descripcionesMonedas.TryGetValue(moneda, out string? descripcion))
-                {
-                    textoToolTipPendiente = descripcion;
-                    timerToolTipMonedas.Start();  // Mostrar después de 500ms más
-                }
-            }
-        }
-
-        /// <summary>
-        /// Finally, mostrar el tooltip.
-        /// Este método se ejecuta después de que transcurrieron los 500ms.
-        /// </summary>
-        private void timerToolTipMonedas_Tick(object? sender, EventArgs e)
-        {
-            timerToolTipMonedas.Stop();
-
-            if (comboBoxMonedaPendiente is null || !comboBoxMonedaPendiente.DroppedDown)
                 return;
+            }
 
-            MostrarTooltip();
-        }
-
-        /// <summary>
-        /// Muestra el tooltip en la posición correcta (a la derecha del ComboBox).
-        /// Utiliza AutoPopDelay para cerrarlo automáticamente después de 5 segundos.
-        /// </summary>
-        private void MostrarTooltip()
-        {
-            if (comboBoxMonedaPendiente is not null)
+            string moneda = comboBoxHover.Items[indiceHover]?.ToString() ?? string.Empty;
+            if (descripcionesMonedas.TryGetValue(moneda, out string? descripcion))
             {
                 toolTipMonedas.Show(
-                    textoToolTipPendiente,
-                    comboBoxMonedaPendiente,
-                    comboBoxMonedaPendiente.Width + 5,  // X: 5 píxeles a la derecha del ComboBox
-                    0,                                    // Y: Alineado arriba
-                    toolTipMonedas.AutoPopDelay);        // Duración: 5000ms
+                    descripcion,
+                    comboBoxHover,
+                    comboBoxHover.Width + 5,
+                    0,
+                    toolTipMonedas.AutoPopDelay);
             }
         }
 
-        /// <summary>
-        /// Cuando el usuario cierra el dropdown, limpiar todos los recursos relacionados.
-        /// Concepto: Limpieza en DropDownClosed evita memory leaks y comportamientos extraños.
-        /// </summary>
+        private void cbxMoneda_DropDown(object? sender, EventArgs e)
+        {
+            LimpiarToolTipHover();
+        }
+
         private void cbxMoneda_DropDownClosed(object? sender, EventArgs e)
         {
-            LimpiarTooltips();
-
-            if (sender is Control control)
-                toolTipMonedas.Hide(control);
+            LimpiarToolTipHover();
         }
 
-        /// <summary>
-        /// Detiene ambos timers y resetea las variables de estado.
-        /// Concepto: Centralizar limpieza en un método único mejora mantenibilidad.
-        /// Si olvidamos resetear una variable, habrá un único lugar para corregirlo.
-        /// </summary>
-        private void LimpiarTooltips()
+        private void LimpiarToolTipHover()
         {
-            timerMouseHover.Stop();
-            timerToolTipMonedas.Stop();
-            comboBoxMonedaPendiente = null;
-            indiceHoverActual = -1;
-            textoToolTipPendiente = string.Empty;
+            timerToolTipMoneda.Stop();
+
+            if (comboBoxHover is not null)
+                toolTipMonedas.Hide(comboBoxHover);
+
+            comboBoxHover = null;
+            indiceHover = -1;
         }
+
     }
 }
