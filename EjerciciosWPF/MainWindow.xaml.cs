@@ -10,14 +10,9 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-
-       // lstVentanas.Items.Add(new ElementoVentana(
-         //"Tema 8 - Conversor de monedas",
-           // () => new VentanaConversorMonedas()));
-
-//        lstVentanas.Items.Add(new ElementoVentana(
-  //          "Tema 9 - Gestión de lista de tareas",
-    //        () => new VentanaTareas()));
+        
+       lstVentanas.Items.Add(
+       new ElementoVentana("Ejercicio de lotería", () => new LoteriaNavidad()));
 
         if (lstVentanas.Items.Count > 0)
             lstVentanas.SelectedIndex = 0;
@@ -36,6 +31,13 @@ public partial class MainWindow : Window
     private void btnEjecutar_Click(object sender, RoutedEventArgs e)
         => AbrirSeleccionada();
 
+    private void btnSalir_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
     private void lstVentanas_MouseDoubleClick(object sender, System.Windows.Input.MouseButtonEventArgs e)
         => AbrirSeleccionada();
+
+
 }

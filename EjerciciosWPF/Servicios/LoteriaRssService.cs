@@ -6,7 +6,7 @@ using System.Net.Http;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 
-namespace ComprobadorLoteria.Servicios;
+namespace EjerciciosWPF.Servicios;
 
 public record PremioDetectado(string Numero, string Categoria, decimal Multiplicador);
 
