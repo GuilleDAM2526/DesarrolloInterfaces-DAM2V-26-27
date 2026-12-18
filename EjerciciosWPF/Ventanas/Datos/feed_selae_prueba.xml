@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Loterías y Apuestas del Estado — Resultados Lotería Nacional (Muestra docente)</title>
+		<link>https://www.loteriasyapuestas.es/es/loteria-nacional</link>
+		<description>Canal RSS simulado con estructura real de SELAE para pruebas en Acceso a datos.</description>
+		<language>es-es</language>
+		<lastBuildDate>Tue, 22 Dec 2026 13:45:00 +0100</lastBuildDate>
+
+		<item>
+			<title>Sorteo Extraordinario de Navidad — 22 de diciembre</title>
+			<link>https://www.loteriasyapuestas.es/es/loteria-nacional/resultados/sorteo-navidad-22-12</link>
+			<guid isPermaLink="false">selae-ln-navidad-20261222</guid>
+			<pubDate>Tue, 22 Dec 2026 13:30:00 +0100</pubDate>
+			<description>
+				<![CDATA[
+        <p><strong>Resumen oficial de premios mayores del Sorteo Extraordinario de Navidad (22 de diciembre):</strong></p>
+        <ul>
+          <li><strong>Primer premio (El Gordo):</strong> 72480 (4.000.000 € a la serie).</li>
+          <li><strong>Segundo premio:</strong> 40014 (1.250.000 € a la serie).</li>
+          <li><strong>Tercer premio:</strong> 11840 (500.000 € a la serie).</li>
+          <li><strong>Cuartos premios:</strong> 41147 y 19485 (200.000 € a la serie).</li>
+          <li><strong>Quintos premios:</strong> 88979, 01568, 86007, 57421, 37876, 45353, 88509 y 60682 (60.000 € a la serie).</li>
+          <li><strong>Pedrea de muestra:</strong> 00428, 12345 y 54321 (1.000 € a la serie).</li>
+        </ul>
+        <p>Comprueba tu décimo indicando el número de cinco cifras y el importe jugado.</p>
+      ]]>
+			</description>
+		</item>
+
+		<item>
+			<title>Sorteo de Lotería Nacional del sábado — 19 de diciembre</title>
+			<link>https://www.loteriasyapuestas.es/es/loteria-nacional/resultados/sorteo-sabado-19-12</link>
+			<guid isPermaLink="false">selae-ln-sabado-20261219</guid>
+			<pubDate>Sat, 19 Dec 2026 14:05:00 +0100</pubDate>
+			<description>
+				<![CDATA[
+        <p>Primer premio del sorteo ordinario del sábado: 63910. Segundo premio: 28405.</p>
+      ]]>
+			</description>
+		</item>
+	</channel>
+</rss>
