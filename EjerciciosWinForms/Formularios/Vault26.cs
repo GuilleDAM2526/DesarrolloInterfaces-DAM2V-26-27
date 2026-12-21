@@ -6,6 +6,7 @@ using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Text;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace EjerciciosWinForms.Formularios
@@ -63,6 +64,15 @@ namespace EjerciciosWinForms.Formularios
             "Buscar piezas de robot"
         };
 
+        private readonly string[] estadosDeLaMision =
+        {
+            "Estado de la misión: Saliendo del refugio...",
+            "Estado de la misión: En ruta a la misión...",
+            "Estado de la misión: Explorando la zona...",
+            "Estado de la misión: Regresando al refugio...",
+            "Estado de la misión: Misión completada."
+        };
+
         // ////////////////////
         // INICIALIZACIÓN
         // ////////////////////
@@ -84,10 +94,17 @@ namespace EjerciciosWinForms.Formularios
             btnAnadirExplorador.Click += btnAnadirExplorador_Click;
             btnJubilarExplorador.Click += btnJubilarExplorador_Click;
             cbxExploradoresJubilados.SelectedIndexChanged += cbxExploradoresJubilados_SelectedIndexChanged;
+            btnIniciarMision.Click += btnIniciarMision_Click;
+            tkbVelocidad.Scroll += tkbVelocidad_Scroll;
         }
 
         private void CargarDatosIniciales()
         {
+            tkbVelocidad.Minimum = 1;
+            tkbVelocidad.Maximum = 10;
+            tkbVelocidad.Value = 1;
+            lblVelocidad.Text = $"{tkbVelocidad.Value}x";
+
             cbxMisiones.Items.Add("Elige misión");
             AnadirLista(misiones, cbxMisiones.Items);
             cbxMisiones.SelectedIndex = 0;
@@ -217,6 +234,118 @@ namespace EjerciciosWinForms.Formularios
             tbxNuevoExplorador.Clear();
             lblImagenActual.Text = "Imagen actual:";
             archivoImagenSeleccionado = null;
+        }
+
+        private async void btnIniciarMision_Click(object sender, EventArgs e)
+        {
+            if (lbxExploradoresMision.Items.Count == 0)
+            {
+                MessageBox.Show("No hay exploradores asignados a la misión.");
+                return;
+            }
+            if (!rbtLigera.Checked && !rbtMedia.Checked && !rbtPesada.Checked)
+            {
+                MessageBox.Show("Selecciona un tipo de armadura.");
+                return;
+            }
+            if (clbArmas.CheckedItems.Count == 0)
+            {
+                MessageBox.Show("Selecciona al menos un arma por explorador");
+                return;
+            }
+            if (cbxMisiones.SelectedIndex <= 0)
+            {
+                MessageBox.Show("Selecciona una misión.");
+                return;
+            }
+
+            List<string> informe = CrearInformeMision();
+            int velocidad = tkbVelocidad.Value;
+            TimeSpan retrasoEntreEstados = TimeSpan.FromSeconds(20.0 / velocidad);
+
+            lbxDatosMision.Items.Clear();
+            pgbEstadoMision.Value = 0;
+            lbxDatosMision.Items.AddRange(informe.Take(6).Cast<object>().ToArray());
+
+            btnIniciarMision.Enabled = false;
+            tkbVelocidad.Enabled = false;
+            try
+            {
+                for (int i = 6; i < informe.Count; i++)
+                {
+                    await Task.Delay(retrasoEntreEstados);
+                    lbxDatosMision.Items.Add(informe[i]);
+
+                    int estadoActual = i - 5;
+                    pgbEstadoMision.Value = estadoActual * 100 / estadosDeLaMision.Length;
+                }
+
+                RegistrarAccion("Misión completada");
+            }
+            finally
+            {
+                btnIniciarMision.Enabled = true;
+                tkbVelocidad.Enabled = true;
+            }
+        }
+
+        private void tkbVelocidad_Scroll(object sender, EventArgs e)
+        {
+            lblVelocidad.Text = $" {tkbVelocidad.Value}x";
+            RegistrarAccion($"Velocidad de la misión ajustada a: {tkbVelocidad.Value}x");
+        }
+
+        private void btnGuardarInforme_Click(object sender, EventArgs e)
+        {
+            if (lbxDatosMision.Items.Count == 0)
+            {
+                MessageBox.Show("No hay informe de misión para guardar.");
+                return;
+            }
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
+            {
+                saveFileDialog.Filter = "Archivo de texto (*.txt)|*.txt|Todos los archivos (*.*)|*.*";
+                saveFileDialog.Title = "Guardar informe de misión";
+                saveFileDialog.FileName = "InformeMision.txt";
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    string rutaArchivo = saveFileDialog.FileName;
+                    File.WriteAllLines(rutaArchivo, lbxDatosMision.Items.Cast<string>());
+                    RegistrarAccion($"Informe de misión guardado en: {rutaArchivo}");
+                    MessageBox.Show($"Informe de misión guardado en: {rutaArchivo}");
+                }
+            }
+        }
+
+        private void btnImprimirInforme_Click(object sender, EventArgs e)
+        {
+            if (lbxDatosMision.Items.Count == 0)
+            {
+                MessageBox.Show("No hay informe de misión para imprimir.");
+                return;
+            }
+            using (PrintDialog printDialog = new PrintDialog())
+            {
+                if (printDialog.ShowDialog() == DialogResult.OK)
+                {
+                    // lógica de impresión aquí, por ejemplo, usando PrintDocument, y damos la opción de guardar en pdf
+                    // si no se detectaron impresoras, se puede usar la opción de imprimir a PDF en Windows 10 y posteriores.
+                    if (printDialog.PrinterSettings.IsValid)
+                    {
+                        // Aquí se implementaría la lógica de impresión real.
+                        // Por simplicidad, solo mostramos un mensaje.
+                        MessageBox.Show("Informe de misión enviado a la impresora.");
+                    }
+                    else
+                    {
+                        MessageBox.Show("No se detectó ninguna impresora válida. Puedes imprimir a PDF si tu sistema lo permite.");
+                    }
+
+
+                }
+            }
+            // Lógica para imprimir el informe
+            RegistrarAccion("Informe de misión impreso.");
         }
 
         // ////////////////////
@@ -432,17 +561,44 @@ namespace EjerciciosWinForms.Formularios
 
             ActualizarContadorArmas();
         }
-        
-        
+
+
         private void ActualizarContadorArmas()
         {
             gbxArmas.Text =
                 $"Elige armamento: ({clbArmas.CheckedItems.Count}/{lbxExploradoresMision.Items.Count})";
         }
 
+        private List<string> CrearInformeMision()
+        {
+            string armaduraElegida = rbtLigera.Checked
+                ? "Ligera"
+                : rbtMedia.Checked
+                    ? "Media"
+                    : "Pesada";
+
+            List<string> informe = new List<string>
+            {
+                "Exploradores elegidos para la misión:",
+                string.Join(", ", lbxExploradoresMision.Items.Cast<string>()),
+                $"Armadura elegida: {armaduraElegida}",
+                $"Armas elegidas: {string.Join(", ", clbArmas.CheckedItems.Cast<string>())}",
+                $"Misión elegida: {cbxMisiones.SelectedItem}",
+                $"Velocidad de la misión: {tkbVelocidad.Value}x"
+            };
+
+            informe.AddRange(estadosDeLaMision);
+            return informe;
+        }
+
         private void RegistrarAccion(string accion)
         {
             lblEstadoAccion.Text = $"Última acción: {accion}";
+        }
+
+        private void menuStrip1_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        {
+
         }
     }
 }

@@ -56,6 +56,8 @@
             pbxExplorador1 = new PictureBox();
             lbxExploradores = new ListBox();
             groupBox1 = new GroupBox();
+            lblVelocidad = new Label();
+            label1 = new Label();
             btnIniciarMision = new Button();
             tkbVelocidad = new TrackBar();
             lbxDatosMision = new ListBox();
@@ -89,6 +91,9 @@
             toolStripMenuItem3 = new ToolStripMenuItem();
             toolStripMenuItem4 = new ToolStripMenuItem();
             toolStripMenuItem5 = new ToolStripMenuItem();
+            btnGuardarInforme = new Button();
+            btnImprimirInforme = new Button();
+            btnCambiarFuente = new Button();
             tlpBase.SuspendLayout();
             gbxMisiones.SuspendLayout();
             gbxArmas.SuspendLayout();
@@ -382,6 +387,11 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(btnCambiarFuente);
+            groupBox1.Controls.Add(btnImprimirInforme);
+            groupBox1.Controls.Add(lblVelocidad);
+            groupBox1.Controls.Add(label1);
+            groupBox1.Controls.Add(btnGuardarInforme);
             groupBox1.Controls.Add(btnIniciarMision);
             groupBox1.Controls.Add(tkbVelocidad);
             groupBox1.Controls.Add(lbxDatosMision);
@@ -393,9 +403,26 @@
             groupBox1.TabStop = false;
             groupBox1.Text = "Estado de la misión";
             // 
+            // lblVelocidad
+            // 
+            lblVelocidad.AutoSize = true;
+            lblVelocidad.Location = new Point(178, 65);
+            lblVelocidad.Name = "lblVelocidad";
+            lblVelocidad.Size = new Size(0, 15);
+            lblVelocidad.TabIndex = 6;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(6, 39);
+            label1.Name = "label1";
+            label1.Size = new Size(156, 15);
+            label1.TabIndex = 5;
+            label1.Text = "Elige velocidad de la misión:";
+            // 
             // btnIniciarMision
             // 
-            btnIniciarMision.Location = new Point(178, 57);
+            btnIniciarMision.Location = new Point(253, 50);
             btnIniciarMision.Name = "btnIniciarMision";
             btnIniciarMision.Size = new Size(94, 44);
             btnIniciarMision.TabIndex = 4;
@@ -405,9 +432,12 @@
             // tkbVelocidad
             // 
             tkbVelocidad.Location = new Point(6, 57);
+            tkbVelocidad.Minimum = 1;
             tkbVelocidad.Name = "tkbVelocidad";
             tkbVelocidad.Size = new Size(166, 45);
             tkbVelocidad.TabIndex = 3;
+            tkbVelocidad.Tag = "tag";
+            tkbVelocidad.Value = 1;
             // 
             // lbxDatosMision
             // 
@@ -465,6 +495,7 @@
             menuStrip1.Size = new Size(1229, 24);
             menuStrip1.TabIndex = 2;
             menuStrip1.Text = "menuStrip1";
+            menuStrip1.ItemClicked += menuStrip1_ItemClicked;
             // 
             // archivoToolStripMenuItem
             // 
@@ -607,6 +638,33 @@
             toolStripMenuItem5.Size = new Size(102, 22);
             toolStripMenuItem5.Text = "150%";
             // 
+            // btnGuardarInforme
+            // 
+            btnGuardarInforme.Location = new Point(6, 364);
+            btnGuardarInforme.Name = "btnGuardarInforme";
+            btnGuardarInforme.Size = new Size(203, 40);
+            btnGuardarInforme.TabIndex = 7;
+            btnGuardarInforme.Text = "Guardar Informe";
+            btnGuardarInforme.UseVisualStyleBackColor = true;
+            // 
+            // btnImprimirInforme
+            // 
+            btnImprimirInforme.Location = new Point(310, 364);
+            btnImprimirInforme.Name = "btnImprimirInforme";
+            btnImprimirInforme.Size = new Size(203, 40);
+            btnImprimirInforme.TabIndex = 8;
+            btnImprimirInforme.Text = "Imprimir Informe";
+            btnImprimirInforme.UseVisualStyleBackColor = true;
+            // 
+            // btnCambiarFuente
+            // 
+            btnCambiarFuente.Location = new Point(215, 364);
+            btnCambiarFuente.Name = "btnCambiarFuente";
+            btnCambiarFuente.Size = new Size(89, 40);
+            btnCambiarFuente.TabIndex = 9;
+            btnCambiarFuente.Text = "Cambiar Fuente";
+            btnCambiarFuente.UseVisualStyleBackColor = true;
+            // 
             // FormVault26
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -701,5 +759,10 @@
         private ToolStripMenuItem guardarEstadoToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator2;
         private ToolStripSeparator toolStripSeparator1;
+        private Label label1;
+        private Label lblVelocidad;
+        private Button btnCambiarFuente;
+        private Button btnImprimirInforme;
+        private Button btnGuardarInforme;
     }
 }
