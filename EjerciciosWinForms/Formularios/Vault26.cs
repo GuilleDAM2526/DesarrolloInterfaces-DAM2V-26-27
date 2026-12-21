@@ -85,6 +85,9 @@ namespace EjerciciosWinForms.Formularios
 
         private void ConfigurarEventos()
         {
+            modoNocturnoToolStripMenuItem.Click += modoNocturnoToolStripMenuItem_Click;
+            modoDiurnoToolStripMenuItem.Click += modoDiurnoToolStripMenuItem_Click;
+            modoFalloutToolStripMenuItem.Click += modoFalloutToolStripMenuItem_Click;
             cbxMisiones.SelectedIndexChanged += cbxMisiones_SelectedIndexChanged;
             rbtLigera.CheckedChanged += rbtArmadura_CheckedChanged;
             rbtMedia.CheckedChanged += rbtArmadura_CheckedChanged;
@@ -326,26 +329,56 @@ namespace EjerciciosWinForms.Formularios
             }
             using (PrintDialog printDialog = new PrintDialog())
             {
-                if (printDialog.ShowDialog() == DialogResult.OK)
-                {
-                    // lógica de impresión aquí, por ejemplo, usando PrintDocument, y damos la opción de guardar en pdf
-                    // si no se detectaron impresoras, se puede usar la opción de imprimir a PDF en Windows 10 y posteriores.
-                    if (printDialog.PrinterSettings.IsValid)
-                    {
-                        // Aquí se implementaría la lógica de impresión real.
-                        // Por simplicidad, solo mostramos un mensaje.
-                        MessageBox.Show("Informe de misión enviado a la impresora.");
-                    }
-                    else
-                    {
-                        MessageBox.Show("No se detectó ninguna impresora válida. Puedes imprimir a PDF si tu sistema lo permite.");
-                    }
+                // Configura el diálogo de impresión según tus necesidades.
 
-
-                }
             }
-            // Lógica para imprimir el informe
+
             RegistrarAccion("Informe de misión impreso.");
+        }
+        private void modoNocturnoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AplicarTema(this, Color.FromArgb(35, 35, 35), Color.White);
+        }
+
+        private void modoDiurnoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AplicarTema(this, Color.White, Color.Black);
+        }
+
+        private void modoFalloutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AplicarTema(this, Color.Black, Color.FromArgb(106, 153, 85));
+        }
+
+        private void limpiarFormularioToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            // Reinicia el formulario a su estado inicial.
+            LimpiarFormulario();
+
+        }
+        private void deshacerTodosLosCambiosToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show(
+                "¿Estás seguro de que deseas deshacer todos los cambios?",
+                "Confirmar",
+                MessageBoxButtons.YesNo) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            LimpiarFormulario();
+
+            while (cbxExploradoresJubilados.Items.Count > 0)
+            {
+                object elemento = cbxExploradoresJubilados.Items[0];
+                cbxExploradoresJubilados.Items.RemoveAt(0);
+                lbxExploradores.Items.Add(elemento);
+            }
+        }
+
+        private void salirToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Close();
         }
 
         // ////////////////////
@@ -398,6 +431,24 @@ namespace EjerciciosWinForms.Formularios
         // ////////////////////
         // MÉTODOS AUXILIARES Y LÓGICA
         // ////////////////////
+
+
+        private void LimpiarFormulario()
+        {
+            lbxDatosMision.Items.Clear();
+            pgbEstadoMision.Value = 0;
+            tkbVelocidad.Value = 1;
+            clbArmas.ClearSelected();
+            rbtLigera.Checked = false;
+            rbtMedia.Checked = false;
+            rbtPesada.Checked = false;
+            cbxMisiones.SelectedIndex = 0;
+            MoverTodos(lbxExploradoresMision, lbxExploradores);
+            pbxExplorador1.Image = null;
+            pbxExplorador2.Image = null;
+            pbxExplorador3.Image = null;
+            RegistrarAccion("Formulario reiniciado a estado inicial.");
+        }
         private void MoverObjeto(object elemento, ListBox origen, ListBox destino)
         {
             destino.Items.Add(elemento);
@@ -587,6 +638,7 @@ namespace EjerciciosWinForms.Formularios
                 $"Velocidad de la misión: {tkbVelocidad.Value}x"
             };
 
+            RegistrarAccion("En la misión");
             informe.AddRange(estadosDeLaMision);
             return informe;
         }
@@ -600,5 +652,41 @@ namespace EjerciciosWinForms.Formularios
         {
 
         }
+
+        private void AplicarTema(Control control, Color fondo, Color texto)
+        {
+            control.BackColor = fondo;
+            control.ForeColor = texto;
+
+            foreach (Control hijo in control.Controls)
+            {
+                AplicarTema(hijo, fondo, texto);
+            }
+
+            // ToolStripMenuItem no se incluye en Controls, así que se recorren por separado.
+            if (control is MenuStrip menu)
+            {
+                AplicarTemaMenu(menu.Items, fondo, texto);
+            }
+        }
+
+        private void AplicarTemaMenu(
+            ToolStripItemCollection elementos,
+            Color fondo,
+            Color texto)
+        {
+            foreach (ToolStripItem elemento in elementos)
+            {
+                elemento.BackColor = fondo;
+                elemento.ForeColor = texto;
+
+                if (elemento is ToolStripMenuItem submenu)
+                {
+                    AplicarTemaMenu(submenu.DropDownItems, fondo, texto);
+                }
+            }
+        }
+
+        
     }
 }

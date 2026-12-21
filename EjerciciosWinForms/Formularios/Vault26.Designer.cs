@@ -56,8 +56,11 @@
             pbxExplorador1 = new PictureBox();
             lbxExploradores = new ListBox();
             groupBox1 = new GroupBox();
+            btnCambiarFuente = new Button();
+            btnImprimirInforme = new Button();
             lblVelocidad = new Label();
             label1 = new Label();
+            btnGuardarInforme = new Button();
             btnIniciarMision = new Button();
             tkbVelocidad = new TrackBar();
             lbxDatosMision = new ListBox();
@@ -69,7 +72,6 @@
             lblHora = new ToolStripStatusLabel();
             menuStrip1 = new MenuStrip();
             archivoToolStripMenuItem = new ToolStripMenuItem();
-            guardarEstadoToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator2 = new ToolStripSeparator();
             guardarToolStripMenuItem = new ToolStripMenuItem();
             guardarComoToolStripMenuItem = new ToolStripMenuItem();
@@ -91,9 +93,6 @@
             toolStripMenuItem3 = new ToolStripMenuItem();
             toolStripMenuItem4 = new ToolStripMenuItem();
             toolStripMenuItem5 = new ToolStripMenuItem();
-            btnGuardarInforme = new Button();
-            btnImprimirInforme = new Button();
-            btnCambiarFuente = new Button();
             tlpBase.SuspendLayout();
             gbxMisiones.SuspendLayout();
             gbxArmas.SuspendLayout();
@@ -110,15 +109,15 @@
             // tlpBase
             // 
             tlpBase.ColumnCount = 2;
-            tlpBase.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 54.16309F));
-            tlpBase.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 45.83691F));
+            tlpBase.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 52.426342F));
+            tlpBase.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 47.573658F));
             tlpBase.Controls.Add(gbxMisiones, 0, 0);
             tlpBase.Controls.Add(groupBox1, 1, 0);
             tlpBase.Location = new Point(12, 55);
             tlpBase.Name = "tlpBase";
             tlpBase.RowCount = 1;
             tlpBase.RowStyles.Add(new RowStyle(SizeType.Percent, 93.08036F));
-            tlpBase.Size = new Size(1154, 446);
+            tlpBase.Size = new Size(1108, 425);
             tlpBase.TabIndex = 0;
             // 
             // gbxMisiones
@@ -146,7 +145,7 @@
             gbxMisiones.Controls.Add(lbxExploradores);
             gbxMisiones.Location = new Point(3, 3);
             gbxMisiones.Name = "gbxMisiones";
-            gbxMisiones.Size = new Size(615, 439);
+            gbxMisiones.Size = new Size(572, 416);
             gbxMisiones.TabIndex = 0;
             gbxMisiones.TabStop = false;
             gbxMisiones.Text = "Misiones";
@@ -163,7 +162,7 @@
             // lblImagenActual
             // 
             lblImagenActual.AutoSize = true;
-            lblImagenActual.Location = new Point(6, 343);
+            lblImagenActual.Location = new Point(6, 318);
             lblImagenActual.Name = "lblImagenActual";
             lblImagenActual.Size = new Size(85, 15);
             lblImagenActual.TabIndex = 18;
@@ -171,7 +170,7 @@
             // 
             // btnAnadirImagen
             // 
-            btnAnadirImagen.Location = new Point(6, 364);
+            btnAnadirImagen.Location = new Point(6, 336);
             btnAnadirImagen.Name = "btnAnadirImagen";
             btnAnadirImagen.Size = new Size(155, 23);
             btnAnadirImagen.TabIndex = 17;
@@ -189,7 +188,7 @@
             // 
             // tbxNuevoExplorador
             // 
-            tbxNuevoExplorador.Location = new Point(6, 317);
+            tbxNuevoExplorador.Location = new Point(6, 292);
             tbxNuevoExplorador.Name = "tbxNuevoExplorador";
             tbxNuevoExplorador.PlaceholderText = "Introduce explorador nuevo";
             helpProvider1.SetShowHelp(tbxNuevoExplorador, false);
@@ -198,7 +197,7 @@
             // 
             // btnAnadirExplorador
             // 
-            btnAnadirExplorador.Location = new Point(6, 393);
+            btnAnadirExplorador.Location = new Point(6, 365);
             btnAnadirExplorador.Name = "btnAnadirExplorador";
             btnAnadirExplorador.Size = new Size(155, 40);
             btnAnadirExplorador.TabIndex = 14;
@@ -396,12 +395,30 @@
             groupBox1.Controls.Add(tkbVelocidad);
             groupBox1.Controls.Add(lbxDatosMision);
             groupBox1.Controls.Add(pgbEstadoMision);
-            groupBox1.Location = new Point(628, 3);
+            groupBox1.Location = new Point(583, 3);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(519, 439);
+            groupBox1.Size = new Size(519, 416);
             groupBox1.TabIndex = 2;
             groupBox1.TabStop = false;
             groupBox1.Text = "Estado de la misión";
+            // 
+            // btnCambiarFuente
+            // 
+            btnCambiarFuente.Location = new Point(215, 364);
+            btnCambiarFuente.Name = "btnCambiarFuente";
+            btnCambiarFuente.Size = new Size(89, 40);
+            btnCambiarFuente.TabIndex = 9;
+            btnCambiarFuente.Text = "Cambiar Fuente";
+            btnCambiarFuente.UseVisualStyleBackColor = true;
+            // 
+            // btnImprimirInforme
+            // 
+            btnImprimirInforme.Location = new Point(310, 364);
+            btnImprimirInforme.Name = "btnImprimirInforme";
+            btnImprimirInforme.Size = new Size(203, 40);
+            btnImprimirInforme.TabIndex = 8;
+            btnImprimirInforme.Text = "Imprimir Informe";
+            btnImprimirInforme.UseVisualStyleBackColor = true;
             // 
             // lblVelocidad
             // 
@@ -419,6 +436,16 @@
             label1.Size = new Size(156, 15);
             label1.TabIndex = 5;
             label1.Text = "Elige velocidad de la misión:";
+            // 
+            // btnGuardarInforme
+            // 
+            btnGuardarInforme.Location = new Point(6, 364);
+            btnGuardarInforme.Name = "btnGuardarInforme";
+            btnGuardarInforme.Size = new Size(203, 40);
+            btnGuardarInforme.TabIndex = 7;
+            btnGuardarInforme.Text = "Guardar Informe";
+            btnGuardarInforme.UseVisualStyleBackColor = true;
+            btnGuardarInforme.Click += btnGuardarInforme_Click;
             // 
             // btnIniciarMision
             // 
@@ -461,9 +488,9 @@
             // statusStrip1
             // 
             statusStrip1.Items.AddRange(new ToolStripItem[] { lblEstadoAccion, lblFecha, lblHora });
-            statusStrip1.Location = new Point(0, 516);
+            statusStrip1.Location = new Point(0, 484);
             statusStrip1.Name = "statusStrip1";
-            statusStrip1.Size = new Size(1229, 22);
+            statusStrip1.Size = new Size(1130, 22);
             statusStrip1.TabIndex = 1;
             statusStrip1.Text = "statusStrip1";
             // 
@@ -492,57 +519,53 @@
             menuStrip1.Items.AddRange(new ToolStripItem[] { archivoToolStripMenuItem, editarToolStripMenuItem, vistaToolStripMenuItem });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
-            menuStrip1.Size = new Size(1229, 24);
+            menuStrip1.Size = new Size(1130, 24);
             menuStrip1.TabIndex = 2;
             menuStrip1.Text = "menuStrip1";
             menuStrip1.ItemClicked += menuStrip1_ItemClicked;
             // 
             // archivoToolStripMenuItem
             // 
-            archivoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { guardarEstadoToolStripMenuItem, toolStripSeparator2, guardarToolStripMenuItem, guardarComoToolStripMenuItem, imprimirToolStripMenuItem, toolStripSeparator1, salirToolStripMenuItem });
+            archivoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { toolStripSeparator2, guardarToolStripMenuItem, guardarComoToolStripMenuItem, imprimirToolStripMenuItem, toolStripSeparator1, salirToolStripMenuItem });
             archivoToolStripMenuItem.Name = "archivoToolStripMenuItem";
             archivoToolStripMenuItem.Size = new Size(60, 20);
             archivoToolStripMenuItem.Text = "Archivo";
             // 
-            // guardarEstadoToolStripMenuItem
-            // 
-            guardarEstadoToolStripMenuItem.Name = "guardarEstadoToolStripMenuItem";
-            guardarEstadoToolStripMenuItem.Size = new Size(161, 22);
-            guardarEstadoToolStripMenuItem.Text = "Guardar Estado";
-            // 
             // toolStripSeparator2
             // 
             toolStripSeparator2.Name = "toolStripSeparator2";
-            toolStripSeparator2.Size = new Size(158, 6);
+            toolStripSeparator2.Size = new Size(177, 6);
             // 
             // guardarToolStripMenuItem
             // 
             guardarToolStripMenuItem.Name = "guardarToolStripMenuItem";
-            guardarToolStripMenuItem.Size = new Size(161, 22);
+            guardarToolStripMenuItem.Size = new Size(180, 22);
             guardarToolStripMenuItem.Text = "Guardar Informe";
+            guardarToolStripMenuItem.Click += btnGuardarInforme_Click;
             // 
             // guardarComoToolStripMenuItem
             // 
             guardarComoToolStripMenuItem.Name = "guardarComoToolStripMenuItem";
-            guardarComoToolStripMenuItem.Size = new Size(161, 22);
+            guardarComoToolStripMenuItem.Size = new Size(180, 22);
             guardarComoToolStripMenuItem.Text = "Guardar como..";
             // 
             // imprimirToolStripMenuItem
             // 
             imprimirToolStripMenuItem.Name = "imprimirToolStripMenuItem";
-            imprimirToolStripMenuItem.Size = new Size(161, 22);
+            imprimirToolStripMenuItem.Size = new Size(180, 22);
             imprimirToolStripMenuItem.Text = "Imprimir";
             // 
             // toolStripSeparator1
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(158, 6);
+            toolStripSeparator1.Size = new Size(177, 6);
             // 
             // salirToolStripMenuItem
             // 
             salirToolStripMenuItem.Name = "salirToolStripMenuItem";
-            salirToolStripMenuItem.Size = new Size(161, 22);
+            salirToolStripMenuItem.Size = new Size(180, 22);
             salirToolStripMenuItem.Text = "Salir";
+            salirToolStripMenuItem.Click += salirToolStripMenuItem_Click;
             // 
             // editarToolStripMenuItem
             // 
@@ -556,6 +579,7 @@
             desacerTodosLosCambiosToolStripMenuItem.Name = "desacerTodosLosCambiosToolStripMenuItem";
             desacerTodosLosCambiosToolStripMenuItem.Size = new Size(221, 22);
             desacerTodosLosCambiosToolStripMenuItem.Text = "Deshacer todos los cambios";
+            desacerTodosLosCambiosToolStripMenuItem.Click += desacerTodosLosCambiosToolStripMenuItem_Click;
             // 
             // desacerToolStripMenuItem
             // 
@@ -568,6 +592,7 @@
             limpiarFormularioToolStripMenuItem.Name = "limpiarFormularioToolStripMenuItem";
             limpiarFormularioToolStripMenuItem.Size = new Size(221, 22);
             limpiarFormularioToolStripMenuItem.Text = "Limpiar Formulario";
+            limpiarFormularioToolStripMenuItem.Click += limpiarFormularioToolStripMenuItem_Click;
             // 
             // cambiarFormatoDeImpresiToolStripMenuItem
             // 
@@ -594,18 +619,21 @@
             modoNocturnoToolStripMenuItem.Name = "modoNocturnoToolStripMenuItem";
             modoNocturnoToolStripMenuItem.Size = new Size(160, 22);
             modoNocturnoToolStripMenuItem.Text = "Modo Nocturno";
+            modoNocturnoToolStripMenuItem.Click += modoNocturnoToolStripMenuItem_Click;
             // 
             // modoDiurnoToolStripMenuItem
             // 
             modoDiurnoToolStripMenuItem.Name = "modoDiurnoToolStripMenuItem";
             modoDiurnoToolStripMenuItem.Size = new Size(160, 22);
             modoDiurnoToolStripMenuItem.Text = "Modo Diurno";
+            modoDiurnoToolStripMenuItem.Click += modoDiurnoToolStripMenuItem_Click;
             // 
             // modoFalloutToolStripMenuItem
             // 
             modoFalloutToolStripMenuItem.Name = "modoFalloutToolStripMenuItem";
             modoFalloutToolStripMenuItem.Size = new Size(160, 22);
             modoFalloutToolStripMenuItem.Text = "Modo Fallout";
+            modoFalloutToolStripMenuItem.Click += modoFalloutToolStripMenuItem_Click;
             // 
             // zoomToolStripMenuItem
             // 
@@ -638,38 +666,11 @@
             toolStripMenuItem5.Size = new Size(102, 22);
             toolStripMenuItem5.Text = "150%";
             // 
-            // btnGuardarInforme
-            // 
-            btnGuardarInforme.Location = new Point(6, 364);
-            btnGuardarInforme.Name = "btnGuardarInforme";
-            btnGuardarInforme.Size = new Size(203, 40);
-            btnGuardarInforme.TabIndex = 7;
-            btnGuardarInforme.Text = "Guardar Informe";
-            btnGuardarInforme.UseVisualStyleBackColor = true;
-            // 
-            // btnImprimirInforme
-            // 
-            btnImprimirInforme.Location = new Point(310, 364);
-            btnImprimirInforme.Name = "btnImprimirInforme";
-            btnImprimirInforme.Size = new Size(203, 40);
-            btnImprimirInforme.TabIndex = 8;
-            btnImprimirInforme.Text = "Imprimir Informe";
-            btnImprimirInforme.UseVisualStyleBackColor = true;
-            // 
-            // btnCambiarFuente
-            // 
-            btnCambiarFuente.Location = new Point(215, 364);
-            btnCambiarFuente.Name = "btnCambiarFuente";
-            btnCambiarFuente.Size = new Size(89, 40);
-            btnCambiarFuente.TabIndex = 9;
-            btnCambiarFuente.Text = "Cambiar Fuente";
-            btnCambiarFuente.UseVisualStyleBackColor = true;
-            // 
             // FormVault26
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1229, 538);
+            ClientSize = new Size(1130, 506);
             Controls.Add(statusStrip1);
             Controls.Add(menuStrip1);
             Controls.Add(tlpBase);
@@ -756,7 +757,6 @@
         private ToolStripMenuItem toolStripMenuItem3;
         private ToolStripMenuItem toolStripMenuItem4;
         private ToolStripMenuItem toolStripMenuItem5;
-        private ToolStripMenuItem guardarEstadoToolStripMenuItem;
         private ToolStripSeparator toolStripSeparator2;
         private ToolStripSeparator toolStripSeparator1;
         private Label label1;

@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EjerciciosWinForms", "Ejerc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EjerciciosWPF", "EjerciciosWPF\EjerciciosWPF.csproj", "{8FAB5FF5-69D5-4715-B273-7CC2F9A9E1F1}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04_AccesoADatos", "04_AccesoADatos", "{8BA25A20-D7C3-4A27-B398-270BE9A1B75F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
