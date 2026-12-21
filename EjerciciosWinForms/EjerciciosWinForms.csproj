@@ -8,4 +8,61 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Recursos\Vault26\Lucy.png" />
+    <None Remove="Recursos\Vault26\Maximus.png" />
+    <None Remove="Recursos\Vault26\Ma_June.png" />
+    <None Remove="Recursos\Vault26\Nick_Valentine.png" />
+    <None Remove="Recursos\Vault26\Piper.png" />
+    <None Remove="Recursos\Vault26\Preston_Garvey.png" />
+    <None Remove="Recursos\Vault26\The_Ghoul.png" />
+    <None Remove="Recursos\Vault26\Three_Dog.png" />
+    <None Remove="Recursos\Vault26\Vault_Boy.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Recursos\Vault26\Lucy.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Recursos\Vault26\Maximus.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Recursos\Vault26\Ma_June.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Recursos\Vault26\Nick_Valentine.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Recursos\Vault26\Piper.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Recursos\Vault26\Preston_Garvey.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Recursos\Vault26\The_Ghoul.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Recursos\Vault26\Three_Dog.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Recursos\Vault26\Vault_Boy.jpg">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+
 </Project>

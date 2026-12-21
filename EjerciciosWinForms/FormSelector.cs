@@ -27,6 +27,10 @@ public partial class FormSelector : Form
             "Tema 9 - Gestión de lista de tareas",
             () => new FormTareas()));
 
+
+        lstFormularios.Items.Add(new ElementoFormulario(
+            "Tema Libre - Vault 26",
+            () => new FormVault26()));
         // Añade aquí nuevos formularios del curso
 
         if (lstFormularios.Items.Count > 0)
