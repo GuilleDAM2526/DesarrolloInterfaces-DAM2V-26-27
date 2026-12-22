@@ -74,7 +74,6 @@
             archivoToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator2 = new ToolStripSeparator();
             guardarToolStripMenuItem = new ToolStripMenuItem();
-            guardarComoToolStripMenuItem = new ToolStripMenuItem();
             imprimirToolStripMenuItem = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
             salirToolStripMenuItem = new ToolStripMenuItem();
@@ -88,11 +87,6 @@
             modoNocturnoToolStripMenuItem = new ToolStripMenuItem();
             modoDiurnoToolStripMenuItem = new ToolStripMenuItem();
             modoFalloutToolStripMenuItem = new ToolStripMenuItem();
-            zoomToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem2 = new ToolStripMenuItem();
-            toolStripMenuItem3 = new ToolStripMenuItem();
-            toolStripMenuItem4 = new ToolStripMenuItem();
-            toolStripMenuItem5 = new ToolStripMenuItem();
             tlpBase.SuspendLayout();
             gbxMisiones.SuspendLayout();
             gbxArmas.SuspendLayout();
@@ -419,6 +413,7 @@
             btnImprimirInforme.TabIndex = 8;
             btnImprimirInforme.Text = "Imprimir Informe";
             btnImprimirInforme.UseVisualStyleBackColor = true;
+            btnImprimirInforme.Click += btnImprimirInforme_Click;
             // 
             // lblVelocidad
             // 
@@ -526,7 +521,7 @@
             // 
             // archivoToolStripMenuItem
             // 
-            archivoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { toolStripSeparator2, guardarToolStripMenuItem, guardarComoToolStripMenuItem, imprimirToolStripMenuItem, toolStripSeparator1, salirToolStripMenuItem });
+            archivoToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { toolStripSeparator2, guardarToolStripMenuItem, imprimirToolStripMenuItem, toolStripSeparator1, salirToolStripMenuItem });
             archivoToolStripMenuItem.Name = "archivoToolStripMenuItem";
             archivoToolStripMenuItem.Size = new Size(60, 20);
             archivoToolStripMenuItem.Text = "Archivo";
@@ -543,17 +538,12 @@
             guardarToolStripMenuItem.Text = "Guardar Informe";
             guardarToolStripMenuItem.Click += btnGuardarInforme_Click;
             // 
-            // guardarComoToolStripMenuItem
-            // 
-            guardarComoToolStripMenuItem.Name = "guardarComoToolStripMenuItem";
-            guardarComoToolStripMenuItem.Size = new Size(180, 22);
-            guardarComoToolStripMenuItem.Text = "Guardar como..";
-            // 
             // imprimirToolStripMenuItem
             // 
             imprimirToolStripMenuItem.Name = "imprimirToolStripMenuItem";
             imprimirToolStripMenuItem.Size = new Size(180, 22);
             imprimirToolStripMenuItem.Text = "Imprimir";
+            imprimirToolStripMenuItem.Click += btnImprimirInforme_Click;
             // 
             // toolStripSeparator1
             // 
@@ -579,7 +569,7 @@
             desacerTodosLosCambiosToolStripMenuItem.Name = "desacerTodosLosCambiosToolStripMenuItem";
             desacerTodosLosCambiosToolStripMenuItem.Size = new Size(221, 22);
             desacerTodosLosCambiosToolStripMenuItem.Text = "Deshacer todos los cambios";
-            desacerTodosLosCambiosToolStripMenuItem.Click += desacerTodosLosCambiosToolStripMenuItem_Click;
+            desacerTodosLosCambiosToolStripMenuItem.Click += deshacerTodosLosCambiosToolStripMenuItem_Click;
             // 
             // desacerToolStripMenuItem
             // 
@@ -602,7 +592,7 @@
             // 
             // vistaToolStripMenuItem
             // 
-            vistaToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { CambioModoToolStripMenuItem, zoomToolStripMenuItem });
+            vistaToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { CambioModoToolStripMenuItem });
             vistaToolStripMenuItem.Name = "vistaToolStripMenuItem";
             vistaToolStripMenuItem.Size = new Size(44, 20);
             vistaToolStripMenuItem.Text = "Vista";
@@ -634,37 +624,6 @@
             modoFalloutToolStripMenuItem.Size = new Size(160, 22);
             modoFalloutToolStripMenuItem.Text = "Modo Fallout";
             modoFalloutToolStripMenuItem.Click += modoFalloutToolStripMenuItem_Click;
-            // 
-            // zoomToolStripMenuItem
-            // 
-            zoomToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { toolStripMenuItem2, toolStripMenuItem3, toolStripMenuItem4, toolStripMenuItem5 });
-            zoomToolStripMenuItem.Name = "zoomToolStripMenuItem";
-            zoomToolStripMenuItem.Size = new Size(151, 22);
-            zoomToolStripMenuItem.Text = "Zoom";
-            // 
-            // toolStripMenuItem2
-            // 
-            toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(102, 22);
-            toolStripMenuItem2.Text = "50%";
-            // 
-            // toolStripMenuItem3
-            // 
-            toolStripMenuItem3.Name = "toolStripMenuItem3";
-            toolStripMenuItem3.Size = new Size(102, 22);
-            toolStripMenuItem3.Text = "75%";
-            // 
-            // toolStripMenuItem4
-            // 
-            toolStripMenuItem4.Name = "toolStripMenuItem4";
-            toolStripMenuItem4.Size = new Size(102, 22);
-            toolStripMenuItem4.Text = "100%";
-            // 
-            // toolStripMenuItem5
-            // 
-            toolStripMenuItem5.Name = "toolStripMenuItem5";
-            toolStripMenuItem5.Size = new Size(102, 22);
-            toolStripMenuItem5.Text = "150%";
             // 
             // FormVault26
             // 
@@ -735,7 +694,6 @@
         private MenuStrip menuStrip1;
         private ToolStripMenuItem archivoToolStripMenuItem;
         private ToolStripMenuItem guardarToolStripMenuItem;
-        private ToolStripMenuItem guardarComoToolStripMenuItem;
         private ToolStripMenuItem salirToolStripMenuItem;
         private ToolStripMenuItem editarToolStripMenuItem;
         private ToolStripMenuItem desacerTodosLosCambiosToolStripMenuItem;
@@ -752,11 +710,6 @@
         private ToolStripMenuItem modoDiurnoToolStripMenuItem;
         private ToolStripMenuItem modoFalloutToolStripMenuItem;
         private ToolStripMenuItem imprimirToolStripMenuItem;
-        private ToolStripMenuItem zoomToolStripMenuItem;
-        private ToolStripMenuItem toolStripMenuItem2;
-        private ToolStripMenuItem toolStripMenuItem3;
-        private ToolStripMenuItem toolStripMenuItem4;
-        private ToolStripMenuItem toolStripMenuItem5;
         private ToolStripSeparator toolStripSeparator2;
         private ToolStripSeparator toolStripSeparator1;
         private Label label1;

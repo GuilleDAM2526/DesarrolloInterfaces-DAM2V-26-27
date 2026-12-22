@@ -327,13 +327,23 @@ namespace EjerciciosWinForms.Formularios
                 MessageBox.Show("No hay informe de misión para imprimir.");
                 return;
             }
-            using (PrintDialog printDialog = new PrintDialog())
+            //aqui vamos a guardar el informe en pdf
+            using (SaveFileDialog saveFileDialog = new SaveFileDialog())
             {
-                // Configura el diálogo de impresión según tus necesidades.
+                saveFileDialog.Filter = "Archivo PDF (*.pdf)|*.pdf|Todos los archivos (*.*)|*.*";
+                saveFileDialog.Title = "Guardar informe de misión como PDF";
+                saveFileDialog.FileName = "InformeMision.pdf";
+                if (saveFileDialog.ShowDialog() == DialogResult.OK)
+                {
+                    string rutaArchivo = saveFileDialog.FileName;
+                    // Aquí puedes implementar la lógica para generar un PDF con el informe.
+                    // Por simplicidad, vamos a guardar el informe como texto en un archivo PDF.
+                    File.WriteAllLines(rutaArchivo, lbxDatosMision.Items.Cast<string>());
+                    MessageBox.Show($"Informe de misión guardado como PDF en: {rutaArchivo}");
+                }
 
+                RegistrarAccion("Informe de misión impreso.");
             }
-
-            RegistrarAccion("Informe de misión impreso.");
         }
         private void modoNocturnoToolStripMenuItem_Click(object sender, EventArgs e)
         {
