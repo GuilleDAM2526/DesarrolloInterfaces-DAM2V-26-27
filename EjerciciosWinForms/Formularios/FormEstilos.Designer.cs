@@ -31,45 +31,48 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             gbxFuentes = new GroupBox();
             cbxFuente = new ComboBox();
-            gbxEstilo = new GroupBox();
-            comboBox1 = new ComboBox();
-            gbxTamano = new GroupBox();
-            comboBox2 = new ComboBox();
             gbxEfectos = new GroupBox();
-            checkedListBox1 = new CheckedListBox();
+            btnColorFondo = new Button();
+            btnColorTexto = new Button();
+            clbEfectos = new CheckedListBox();
+            gbxTamanoEstilos = new GroupBox();
+            cbxEstilos = new ComboBox();
+            cbxTamano = new ComboBox();
+            tbxMuestra = new TextBox();
+            btnAceptar = new Button();
+            btnCancelar = new Button();
+            colorDialogFondo = new ColorDialog();
+            colorDialogTexto = new ColorDialog();
             tableLayoutPanel1.SuspendLayout();
             gbxFuentes.SuspendLayout();
-            gbxEstilo.SuspendLayout();
-            gbxTamano.SuspendLayout();
             gbxEfectos.SuspendLayout();
+            gbxTamanoEstilos.SuspendLayout();
             SuspendLayout();
             // 
             // tableLayoutPanel1
             // 
-            tableLayoutPanel1.ColumnCount = 4;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 61.5916939F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 38.4083061F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 89F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 110F));
+            tableLayoutPanel1.ColumnCount = 2;
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 37.2188148F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 62.7811852F));
             tableLayoutPanel1.Controls.Add(gbxFuentes, 0, 0);
-            tableLayoutPanel1.Controls.Add(gbxEstilo, 1, 0);
-            tableLayoutPanel1.Controls.Add(gbxTamano, 2, 0);
-            tableLayoutPanel1.Controls.Add(gbxEfectos, 3, 0);
+            tableLayoutPanel1.Controls.Add(gbxEfectos, 0, 1);
+            tableLayoutPanel1.Controls.Add(gbxTamanoEstilos, 1, 0);
+            tableLayoutPanel1.Controls.Add(tbxMuestra, 1, 1);
             tableLayoutPanel1.Location = new Point(12, 12);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 2;
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 65.51724F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 34.4827576F));
-            tableLayoutPanel1.Size = new Size(489, 116);
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 38.91892F));
+            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 61.08108F));
+            tableLayoutPanel1.Size = new Size(489, 186);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // gbxFuentes
             // 
             gbxFuentes.Controls.Add(cbxFuente);
-            gbxFuentes.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            gbxFuentes.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             gbxFuentes.Location = new Point(3, 3);
             gbxFuentes.Name = "gbxFuentes";
-            gbxFuentes.Size = new Size(170, 68);
+            gbxFuentes.Size = new Size(170, 66);
             gbxFuentes.TabIndex = 1;
             gbxFuentes.TabStop = false;
             gbxFuentes.Text = "Elige Fuente";
@@ -79,80 +82,119 @@
             cbxFuente.FormattingEnabled = true;
             cbxFuente.Location = new Point(6, 29);
             cbxFuente.Name = "cbxFuente";
-            cbxFuente.Size = new Size(158, 29);
+            cbxFuente.Size = new Size(158, 23);
             cbxFuente.TabIndex = 0;
-            // 
-            // gbxEstilo
-            // 
-            gbxEstilo.Controls.Add(comboBox1);
-            gbxEstilo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            gbxEstilo.Location = new Point(181, 3);
-            gbxEstilo.Name = "gbxEstilo";
-            gbxEstilo.Size = new Size(105, 68);
-            gbxEstilo.TabIndex = 2;
-            gbxEstilo.TabStop = false;
-            gbxEstilo.Text = "Elige Estilo";
-            // 
-            // comboBox1
-            // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(6, 29);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(95, 29);
-            comboBox1.TabIndex = 0;
-            // 
-            // gbxTamano
-            // 
-            gbxTamano.Controls.Add(comboBox2);
-            gbxTamano.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            gbxTamano.Location = new Point(292, 3);
-            gbxTamano.Name = "gbxTamano";
-            gbxTamano.Size = new Size(82, 68);
-            gbxTamano.TabIndex = 3;
-            gbxTamano.TabStop = false;
-            gbxTamano.Text = "Tamaño";
-            // 
-            // comboBox2
-            // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Items.AddRange(new object[] { "8", "9", "10", "12", "14", "16" });
-            comboBox2.Location = new Point(6, 29);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(70, 29);
-            comboBox2.TabIndex = 0;
             // 
             // gbxEfectos
             // 
-            gbxEfectos.Controls.Add(checkedListBox1);
-            gbxEfectos.Location = new Point(381, 3);
+            gbxEfectos.Controls.Add(btnColorFondo);
+            gbxEfectos.Controls.Add(btnColorTexto);
+            gbxEfectos.Controls.Add(clbEfectos);
+            gbxEfectos.Location = new Point(3, 75);
             gbxEfectos.Name = "gbxEfectos";
-            gbxEfectos.Size = new Size(104, 68);
+            gbxEfectos.Size = new Size(170, 107);
             gbxEfectos.TabIndex = 4;
             gbxEfectos.TabStop = false;
             gbxEfectos.Text = "Efectos";
             // 
-            // checkedListBox1
+            // btnColorFondo
             // 
-            checkedListBox1.FormattingEnabled = true;
-            checkedListBox1.Items.AddRange(new object[] { "Subrayado", "Tachado" });
-            checkedListBox1.Location = new Point(6, 22);
-            checkedListBox1.Name = "checkedListBox1";
-            checkedListBox1.Size = new Size(90, 40);
-            checkedListBox1.TabIndex = 0;
+            btnColorFondo.Location = new Point(89, 68);
+            btnColorFondo.Name = "btnColorFondo";
+            btnColorFondo.Size = new Size(75, 23);
+            btnColorFondo.TabIndex = 2;
+            btnColorFondo.Text = "Fondo";
+            btnColorFondo.UseVisualStyleBackColor = true;
+            btnColorFondo.Click += btnColorFondoTicket_Click;
+            // 
+            // btnColorTexto
+            // 
+            btnColorTexto.Location = new Point(6, 68);
+            btnColorTexto.Name = "btnColorTexto";
+            btnColorTexto.Size = new Size(75, 23);
+            btnColorTexto.TabIndex = 1;
+            btnColorTexto.Text = "Color Texto";
+            btnColorTexto.UseVisualStyleBackColor = true;
+            btnColorTexto.Click += btnColorTextoTicket_Click;
+            // 
+            // clbEfectos
+            // 
+            clbEfectos.FormattingEnabled = true;
+            clbEfectos.Items.AddRange(new object[] { "Subrayado", "Tachado" });
+            clbEfectos.Location = new Point(6, 22);
+            clbEfectos.Name = "clbEfectos";
+            clbEfectos.Size = new Size(158, 40);
+            clbEfectos.TabIndex = 0;
+            // 
+            // gbxTamanoEstilos
+            // 
+            gbxTamanoEstilos.Controls.Add(cbxEstilos);
+            gbxTamanoEstilos.Controls.Add(cbxTamano);
+            gbxTamanoEstilos.Location = new Point(185, 3);
+            gbxTamanoEstilos.Name = "gbxTamanoEstilos";
+            gbxTamanoEstilos.Size = new Size(301, 66);
+            gbxTamanoEstilos.TabIndex = 5;
+            gbxTamanoEstilos.TabStop = false;
+            gbxTamanoEstilos.Text = "Tamaño y estilos";
+            // 
+            // cbxEstilos
+            // 
+            cbxEstilos.FormattingEnabled = true;
+            cbxEstilos.Location = new Point(98, 29);
+            cbxEstilos.Name = "cbxEstilos";
+            cbxEstilos.Size = new Size(161, 23);
+            cbxEstilos.TabIndex = 1;
+            // 
+            // cbxTamano
+            // 
+            cbxTamano.FormattingEnabled = true;
+            cbxTamano.Location = new Point(6, 29);
+            cbxTamano.Name = "cbxTamano";
+            cbxTamano.Size = new Size(68, 23);
+            cbxTamano.TabIndex = 0;
+            // 
+            // tbxMuestra
+            // 
+            tbxMuestra.Location = new Point(185, 75);
+            tbxMuestra.Multiline = true;
+            tbxMuestra.Name = "tbxMuestra";
+            tbxMuestra.Size = new Size(301, 107);
+            tbxMuestra.TabIndex = 5;
+            tbxMuestra.Text = "Texto de Prueba para impreesión\r\nRefugio 26 Exploradores\r\n23/24/25\r\n";
+            // 
+            // btnAceptar
+            // 
+            btnAceptar.Location = new Point(197, 209);
+            btnAceptar.Name = "btnAceptar";
+            btnAceptar.Size = new Size(140, 23);
+            btnAceptar.TabIndex = 1;
+            btnAceptar.Text = "Aceptar";
+            btnAceptar.UseVisualStyleBackColor = true;
+            // 
+            // btnCancelar
+            // 
+            btnCancelar.Location = new Point(359, 209);
+            btnCancelar.Name = "btnCancelar";
+            btnCancelar.Size = new Size(139, 23);
+            btnCancelar.TabIndex = 2;
+            btnCancelar.Text = "Cancelar";
+            btnCancelar.UseVisualStyleBackColor = true;
             // 
             // FormEstilos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(584, 316);
+            ClientSize = new Size(516, 244);
+            Controls.Add(btnCancelar);
+            Controls.Add(btnAceptar);
             Controls.Add(tableLayoutPanel1);
             Name = "FormEstilos";
             Text = "FormEstilos";
             tableLayoutPanel1.ResumeLayout(false);
+            tableLayoutPanel1.PerformLayout();
             gbxFuentes.ResumeLayout(false);
-            gbxEstilo.ResumeLayout(false);
-            gbxTamano.ResumeLayout(false);
             gbxEfectos.ResumeLayout(false);
+            gbxTamanoEstilos.ResumeLayout(false);
             ResumeLayout(false);
         }
 
@@ -161,11 +203,17 @@
         private TableLayoutPanel tableLayoutPanel1;
         private ComboBox cbxFuente;
         private GroupBox gbxFuentes;
-        private GroupBox gbxEstilo;
-        private ComboBox comboBox1;
-        private GroupBox gbxTamano;
-        private ComboBox comboBox2;
         private GroupBox gbxEfectos;
-        private CheckedListBox checkedListBox1;
+        private CheckedListBox clbEfectos;
+        private TextBox tbxMuestra;
+        private GroupBox gbxTamanoEstilos;
+        private ComboBox cbxTamano;
+        private ComboBox cbxEstilos;
+        private Button btnColorFondo;
+        private Button btnColorTexto;
+        private Button btnAceptar;
+        private Button btnCancelar;
+        private ColorDialog colorDialogFondo;
+        private ColorDialog colorDialogTexto;
     }
 }

@@ -529,31 +529,31 @@
             // toolStripSeparator2
             // 
             toolStripSeparator2.Name = "toolStripSeparator2";
-            toolStripSeparator2.Size = new Size(177, 6);
+            toolStripSeparator2.Size = new Size(158, 6);
             // 
             // guardarToolStripMenuItem
             // 
             guardarToolStripMenuItem.Name = "guardarToolStripMenuItem";
-            guardarToolStripMenuItem.Size = new Size(180, 22);
+            guardarToolStripMenuItem.Size = new Size(161, 22);
             guardarToolStripMenuItem.Text = "Guardar Informe";
             guardarToolStripMenuItem.Click += btnGuardarInforme_Click;
             // 
             // imprimirToolStripMenuItem
             // 
             imprimirToolStripMenuItem.Name = "imprimirToolStripMenuItem";
-            imprimirToolStripMenuItem.Size = new Size(180, 22);
+            imprimirToolStripMenuItem.Size = new Size(161, 22);
             imprimirToolStripMenuItem.Text = "Imprimir";
             imprimirToolStripMenuItem.Click += btnImprimirInforme_Click;
             // 
             // toolStripSeparator1
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
-            toolStripSeparator1.Size = new Size(177, 6);
+            toolStripSeparator1.Size = new Size(158, 6);
             // 
             // salirToolStripMenuItem
             // 
             salirToolStripMenuItem.Name = "salirToolStripMenuItem";
-            salirToolStripMenuItem.Size = new Size(180, 22);
+            salirToolStripMenuItem.Size = new Size(161, 22);
             salirToolStripMenuItem.Text = "Salir";
             salirToolStripMenuItem.Click += salirToolStripMenuItem_Click;
             // 
@@ -589,6 +589,7 @@
             cambiarFormatoDeImpresiToolStripMenuItem.Name = "cambiarFormatoDeImpresiToolStripMenuItem";
             cambiarFormatoDeImpresiToolStripMenuItem.Size = new Size(221, 22);
             cambiarFormatoDeImpresiToolStripMenuItem.Text = "Cambiar fuente";
+            cambiarFormatoDeImpresiToolStripMenuItem.Click += btnCambiarFuente_Click;
             // 
             // vistaToolStripMenuItem
             // 

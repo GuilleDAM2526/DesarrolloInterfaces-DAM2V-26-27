@@ -378,12 +378,16 @@ namespace EjerciciosWinForms.Formularios
 
             LimpiarFormulario();
 
-            while (cbxExploradoresJubilados.Items.Count > 0)
+            while (cbxExploradoresJubilados.Items.Count > 1)
             {
-                object elemento = cbxExploradoresJubilados.Items[0];
-                cbxExploradoresJubilados.Items.RemoveAt(0);
-                lbxExploradores.Items.Add(elemento);
+                string explorador = cbxExploradoresJubilados.Items[1].ToString()!;
+                cbxExploradoresJubilados.Items.RemoveAt(1);
+                exploradoresJubilados.Remove(explorador);
+                exploradores.Add(explorador);
+                lbxExploradores.Items.Add(explorador);
             }
+
+            cbxExploradoresJubilados.SelectedIndex = 0;
         }
 
         private void salirToolStripMenuItem_Click(object sender, EventArgs e)
@@ -697,6 +701,21 @@ namespace EjerciciosWinForms.Formularios
             }
         }
 
-        
+        private void btnCambiarFuente_Click(object sender, EventArgs e)
+        {
+            using (FormEstilos dlgEstilo = new FormEstilos())
+            {
+                if (dlgEstilo.ShowDialog(this) == DialogResult.OK)
+                {
+                    lbxDatosMision.Font = new Font(
+                        dlgEstilo.FuenteSeleccionada,
+                        dlgEstilo.FuenteSeleccionada.Style);
+                    lbxDatosMision.BackColor = dlgEstilo.ColorFondoSeleccionado;
+                    lbxDatosMision.ForeColor = dlgEstilo.ColorTextoSeleccionado;
+                    RegistrarAccion("Formato de informe actualizado.");
+                }
+            }
+        }
+
     }
 }
